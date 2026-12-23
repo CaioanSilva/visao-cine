@@ -1,9 +1,13 @@
-import { Instance, Instances, PerspectiveCamera } from '@react-three/drei'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, type PointerEvent, type RefObject } from 'react'
-import { CanvasTexture, SRGBColorSpace, type PerspectiveCamera as Camera } from 'three'
-import { eyePosition, screenCenter } from '../lib/geometry'
+import { PerspectiveCamera } from '@react-three/drei'
+import { Canvas, invalidate, useFrame, useThree } from '@react-three/fiber'
+import { useMemo, useRef, type PointerEvent, type RefObject } from 'react'
+import type { PerspectiveCamera as Camera } from 'three'
+import { screenCenter } from '../lib/geometry'
 import type { Room } from '../lib/types'
+import Hall from './cinema/Hall'
+import { createHall, worldEye } from './cinema/layout'
+import Lights from './cinema/Lights'
+import Seats from './cinema/Seats'
 
 interface Look {
   yaw: number
@@ -12,13 +16,6 @@ interface Look {
 
 const HORIZONTAL_FOV = 75
 const RADIANS_PER_PIXEL = 0.004
-
-/* Com a tela embaixo no mapa, o lado esquerdo do mapa fica à direita de quem
-   olha para a tela. Por isso o eixo x é espelhado na cena. */
-function worldEye(room: Room, seatId: string) {
-  const eye = eyePosition(room, seatId)
-  return { x: -eye.x, y: eye.y, z: eye.z }
-}
 
 function initialLook(room: Room, seatId: string): Look {
   const eye = worldEye(room, seatId)
@@ -56,100 +53,9 @@ function SeatCamera({
       makeDefault
       fov={fov}
       near={0.05}
+      far={60}
       position={[eye.x, eye.y, eye.z]}
     />
-  )
-}
-
-function Screen({ room, title }: { room: Room; title: string }) {
-  const g = room.geometry
-  const texture = useMemo(() => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 1434
-    canvas.height = 600
-    const ctx = canvas.getContext('2d')!
-    const gradient = ctx.createLinearGradient(0, 0, 1434, 600)
-    gradient.addColorStop(0, '#0A3A8C')
-    gradient.addColorStop(1, '#5B5BEB')
-    ctx.fillStyle = gradient
-    ctx.fillRect(0, 0, 1434, 600)
-    ctx.strokeStyle = '#ffffff'
-    ctx.lineWidth = 12
-    ctx.strokeRect(30, 30, 1374, 540)
-    ctx.fillStyle = '#ffffff'
-    ctx.textAlign = 'center'
-    ctx.font = 'bold 110px Roboto, sans-serif'
-    ctx.fillText(title, 717, 310, 1280)
-    ctx.font = '48px Roboto, sans-serif'
-    ctx.fillText('Visão Cine · tela de demonstração', 717, 410)
-    const result = new CanvasTexture(canvas)
-    result.colorSpace = SRGBColorSpace
-    return result
-  }, [title])
-
-  useEffect(() => () => texture.dispose(), [texture])
-
-  const center = screenCenter(g)
-  return (
-    <mesh position={[center.x, center.y, center.z]}>
-      <planeGeometry args={[g.screenWidth, g.screenHeight]} />
-      <meshBasicMaterial map={texture} toneMapped={false} />
-    </mesh>
-  )
-}
-
-function Auditorium({ room, seatId }: { room: Room; seatId: string }) {
-  const g = room.geometry
-  const width = room.seatsPerRow * g.seatSpacing + 3
-  const depth = g.firstRowDistance + room.rows.length * g.rowSpacing + 2
-  const others = room.rows.flatMap((row) =>
-    Array.from({ length: room.seatsPerRow }, (_, i) => `${row}${i + 1}`).filter(
-      (id) => id !== seatId,
-    ),
-  )
-
-  return (
-    <>
-      <mesh position={[0, -0.05, depth / 2 - 1]}>
-        <boxGeometry args={[width, 0.1, depth]} />
-        <meshStandardMaterial color="#232a3d" />
-      </mesh>
-      {room.rows.slice(1).map((row, i) => {
-        const height = (i + 1) * g.rowRise
-        const z = g.firstRowDistance + (i + 1) * g.rowSpacing
-        return (
-          <mesh key={row} position={[0, height / 2, z]}>
-            <boxGeometry args={[width, height, g.rowSpacing]} />
-            <meshStandardMaterial color="#2b3349" />
-          </mesh>
-        )
-      })}
-      {[-width / 2, width / 2].map((x) => (
-        <mesh key={x} position={[x, 5, depth / 2 - 1]}>
-          <boxGeometry args={[0.1, 10, depth]} />
-          <meshStandardMaterial color="#1a2033" />
-        </mesh>
-      ))}
-      <mesh position={[0, 5, -0.2]}>
-        <boxGeometry args={[width, 10, 0.1]} />
-        <meshStandardMaterial color="#12172a" />
-      </mesh>
-
-      {/* Encostos das cadeiras */}
-      <Instances limit={others.length}>
-        <boxGeometry args={[g.seatSpacing * 0.82, 0.6, 0.12]} />
-        <meshStandardMaterial color="#4b4f9e" />
-        {others.map((id) => {
-          const eye = worldEye(room, id)
-          return (
-            <Instance
-              key={id}
-              position={[eye.x, eye.y - g.eyeHeight + 0.65, eye.z + 0.25]}
-            />
-          )
-        })}
-      </Instances>
-    </>
   )
 }
 
@@ -157,13 +63,16 @@ export default function CinemaScene({
   room,
   seatId,
   title,
+  poster,
 }: {
   room: Room
   seatId: string
   title: string
+  poster: string
 }) {
   const look = useRef<Look>(initialLook(room, seatId))
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
+  const hall = useMemo(() => createHall(room), [room])
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -181,6 +90,7 @@ export default function CinemaScene({
       ),
     }
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    invalidate()
   }
   const onPointerEnd = () => {
     drag.current = null
@@ -196,13 +106,23 @@ export default function CinemaScene({
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
     >
-      <Canvas dpr={[1, 2]}>
-        <color attach="background" args={['#101522']} />
-        <ambientLight intensity={1.2} />
-        <directionalLight position={[0, 6, 1]} intensity={1.5} />
+      <p className="view-loading">Montando a sala…</p>
+      {/* A sala é parada: só redesenha quando a pessoa olha ao redor, e as sombras
+          são calculadas uma única vez. */}
+      <Canvas
+        dpr={[1, 1.75]}
+        frameloop="demand"
+        shadows="percentage"
+        onCreated={({ gl }) => {
+          gl.shadowMap.autoUpdate = false
+          gl.shadowMap.needsUpdate = true
+        }}
+      >
+        <color attach="background" args={['#0b0909']} />
         <SeatCamera room={room} seatId={seatId} look={look} />
-        <Screen room={room} title={title} />
-        <Auditorium room={room} seatId={seatId} />
+        <Lights hall={hall} />
+        <Hall room={room} hall={hall} title={title} poster={poster} />
+        <Seats room={room} seatId={seatId} />
       </Canvas>
     </div>
   )

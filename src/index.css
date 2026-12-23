@@ -353,6 +353,14 @@ fieldset label {
 .view:active {
   cursor: grabbing;
 }
+.view-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: #fff;
+}
 .view-fallback {
   color: #fff;
   padding: 2rem;

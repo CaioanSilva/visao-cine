@@ -25,7 +25,8 @@ O layout se ajusta a celular, tablet e computador.
 - **Catálogo:** filmes em cartaz com gênero, duração, classificação e horários.
 - **Mapa de assentos:** 12 fileiras (A a L) de 18 lugares, com assentos livres, ocupados,
   selecionados e acessíveis, e a nota de visão em cada assento livre.
-- **Vista da cadeira:** câmera em 1ª pessoa; arraste para olhar ao redor.
+- **Vista da cadeira:** câmera em 1ª pessoa em uma sala detalhada, com poltronas,
+  painéis, luzes e corredores; arraste para olhar ao redor.
 - **Carrinho e confirmação:** até 6 assentos por compra, total e pagamento simulado.
 
 As imagens dos cartazes são **fictícias, geradas por IA** no Canva; as pessoas e cenas

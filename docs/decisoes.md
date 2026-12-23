@@ -8,6 +8,12 @@ opção mais simples.
 - **Camadas:** regras puras em `src/lib` (geometria, nota, seleção), estado em
   `src/store`, telas em `src/pages`. As regras não dependem de React.
 - **Uma geometria só:** a nota e a vista 3D usam as mesmas medidas em metros.
+- **Sala modelada em código:** poltronas, painéis, forro e carpete são geometrias e
+  texturas geradas em `src/components/cinema`. Fotos de cinemas serviram só de
+  referência visual; nenhuma foi incluída no projeto e a sala não reproduz um cinema
+  real. As cores da sala são próprias dela e não seguem a paleta da interface.
+- **3D leve:** peças repetidas são desenhadas em lote, as sombras são calculadas uma vez
+  e a cena só é redesenhada quando a pessoa olha ao redor.
 - **3D sob demanda:** a página da vista é carregada com `React.lazy`, então o Three.js
   só é baixado quando alguém abre a vista.
 - **Sem backend e sem chamadas externas:** dados em JSON e fonte Roboto empacotada

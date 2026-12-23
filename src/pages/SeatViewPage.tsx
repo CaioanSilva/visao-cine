@@ -32,7 +32,13 @@ export default function SeatViewPage() {
         até o centro da tela
       </p>
       {hasWebGL() ? (
-        <CinemaScene key={seatId} room={room} seatId={seatId} title={movie.title} />
+        <CinemaScene
+          key={seatId}
+          room={room}
+          seatId={seatId}
+          title={movie.title}
+          poster={movie.poster}
+        />
       ) : (
         <div className="view">
           <p className="view-fallback">Seu navegador não conseguiu abrir a vista 3D.</p>
