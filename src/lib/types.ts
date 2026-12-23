@@ -14,6 +14,7 @@ export interface Movie {
   rating: string
   synopsis: string
   colors: string[]
+  poster: string
   sessions: Session[]
 }
 

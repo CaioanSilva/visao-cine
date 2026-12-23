@@ -34,60 +34,65 @@ export default function CartPage() {
   return (
     <>
       <h1>Carrinho</h1>
-      <ul className="tickets">
-        {seats.map((item) => {
-          const data = findSession(item.sessionId)
-          if (!data) return null
-          return (
-            <li className="card ticket" key={`${item.sessionId}-${item.seatId}`}>
-              <div>
-                <strong>{data.movie.title}</strong>
-                <p className="meta">
-                  {data.session.time} · {data.room.name} · Assento {item.seatId}
-                </p>
-                <Link to={`/sessao/${item.sessionId}`}>Ver sala</Link>
-              </div>
-              <div className="ticket-side">
-                <span>{formatPrice(item.price)}</span>
-                <button
-                  type="button"
-                  className="link"
-                  aria-label={`Remover assento ${item.seatId} de ${data.movie.title}`}
-                  onClick={() => toggle(item, data.occupied)}
-                >
-                  Remover
-                </button>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+      <div className="cart-layout">
+        <ul className="tickets">
+          {seats.map((item) => {
+            const data = findSession(item.sessionId)
+            if (!data) return null
+            return (
+              <li className="card ticket" key={`${item.sessionId}-${item.seatId}`}>
+                <img src={data.movie.poster} alt="" className="thumb" />
+                <div className="ticket-info">
+                  <strong>{data.movie.title}</strong>
+                  <p className="meta">
+                    {data.session.time} · {data.room.name} · Assento {item.seatId}
+                  </p>
+                  <Link to={`/sessao/${item.sessionId}`}>Ver sala</Link>
+                </div>
+                <div className="ticket-side">
+                  <span>{formatPrice(item.price)}</span>
+                  <button
+                    type="button"
+                    className="link"
+                    aria-label={`Remover assento ${item.seatId} de ${data.movie.title}`}
+                    onClick={() => toggle(item, data.occupied)}
+                  >
+                    Remover
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
 
-      <p className="total">
-        Total <strong>{formatPrice(cartTotal(seats))}</strong>
-      </p>
+        <div className="summary">
+          <p className="total">
+            Total <strong>{formatPrice(cartTotal(seats))}</strong>
+          </p>
 
-      <fieldset className="card">
-        <legend>Forma de pagamento</legend>
-        {METHODS.map((option) => (
-          <label key={option}>
-            <input
-              type="radio"
-              name="method"
-              checked={method === option}
-              onChange={() => setMethod(option)}
-            />
-            {option}
-          </label>
-        ))}
-        <p className="hint">
-          Demonstração: nenhum dado de pagamento é pedido ou enviado.
-        </p>
-      </fieldset>
+          <fieldset className="card">
+            <legend>Forma de pagamento</legend>
+            {METHODS.map((option) => (
+              <label key={option}>
+                <input
+                  type="radio"
+                  name="method"
+                  checked={method === option}
+                  onChange={() => setMethod(option)}
+                />
+                {option}
+              </label>
+            ))}
+            <p className="hint">
+              Demonstração: nenhum dado de pagamento é pedido ou enviado.
+            </p>
+          </fieldset>
 
-      <button type="button" className="button wide" onClick={pay}>
-        Simular pagamento
-      </button>
+          <button type="button" className="button wide" onClick={pay}>
+            Simular pagamento
+          </button>
+        </div>
+      </div>
     </>
   )
 }

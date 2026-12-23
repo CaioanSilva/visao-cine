@@ -8,12 +8,12 @@ export default function MovieCard({ movie }: { movie: Movie }) {
     <article className="card movie">
       <div
         className="poster"
-        aria-hidden="true"
         style={{ background: `linear-gradient(160deg, ${from}, ${to})` }}
       >
-        {movie.title}
+        <img src={movie.poster} alt="" width="600" height="900" />
+        <span className="rating">{ratingLabel(movie.rating)}</span>
       </div>
-      <div>
+      <div className="movie-info">
         <h2>{movie.title}</h2>
         <p className="meta">
           {movie.genre} · {movie.durationMin} min · {ratingLabel(movie.rating)}

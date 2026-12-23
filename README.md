@@ -14,15 +14,22 @@ Em vez de só um mapa plano, a pessoa vê a experiência do lugar.
 
 ## Telas
 
+![Catálogo no computador](docs/telas/catalogo-computador.png)
+
 | Catálogo                                       | Mapa de assentos                                           | Vista da cadeira                                                    |
 | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------- |
 | ![Catálogo de filmes](docs/telas/catalogo.png) | ![Mapa de assentos com nota de visão](docs/telas/mapa.png) | ![Vista 3D da tela a partir da cadeira J9](docs/telas/vista-3d.png) |
+
+O layout se ajusta a celular, tablet e computador.
 
 - **Catálogo:** filmes em cartaz com gênero, duração, classificação e horários.
 - **Mapa de assentos:** 12 fileiras (A a L) de 18 lugares, com assentos livres, ocupados,
   selecionados e acessíveis, e a nota de visão em cada assento livre.
 - **Vista da cadeira:** câmera em 1ª pessoa; arraste para olhar ao redor.
 - **Carrinho e confirmação:** até 6 assentos por compra, total e pagamento simulado.
+
+As imagens dos cartazes são **fictícias, geradas por IA** no Canva; as pessoas e cenas
+retratadas não existem.
 
 A fórmula da nota está em [docs/nota-de-visao.md](docs/nota-de-visao.md).
 

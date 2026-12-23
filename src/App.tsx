@@ -15,12 +15,14 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <Link to="/" className="brand">
-          Visão Cine
-        </Link>
-        <Link to="/carrinho" className="cart-link">
-          Carrinho <span className="badge">{count}</span>
-        </Link>
+        <div className="topbar-inner">
+          <Link to="/" className="brand">
+            Visão Cine
+          </Link>
+          <Link to="/carrinho" className="cart-link">
+            Carrinho <span className="badge">{count}</span>
+          </Link>
+        </div>
       </header>
       <main>
         <Suspense fallback={<p className="hint">Carregando…</p>}>

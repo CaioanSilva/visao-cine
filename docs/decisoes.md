@@ -29,6 +29,14 @@ opção mais simples.
 - **Pagamento:** só a escolha entre Pix e cartão simulados. Não há campo para dados de
   cartão.
 
+## Imagens e layout
+
+- Os cartazes em `public/posters` foram gerados por IA no Canva (600 × 900, JPG). Não
+  retratam pessoas, filmes ou marcas reais.
+- O layout tem três faixas: celular (uma coluna), tablet a partir de 640 px (duas
+  colunas no catálogo) e computador a partir de 1000 px (quatro colunas no catálogo,
+  mapa e carrinho com painel lateral).
+
 ## Ferramentas e licença
 
 - O modelo atual do Vite vem com Oxlint; foi trocado por ESLint, como pede o projeto.

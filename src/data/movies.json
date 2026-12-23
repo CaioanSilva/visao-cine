@@ -29,7 +29,8 @@
         "format": "Legendado",
         "price": 34
       }
-    ]
+    ],
+    "poster": "/posters/a-ultima-orbita.jpg"
   },
   {
     "id": "o-farol-de-papel",
@@ -54,7 +55,8 @@
         "format": "Dublado",
         "price": 24
       }
-    ]
+    ],
+    "poster": "/posters/o-farol-de-papel.jpg"
   },
   {
     "id": "receita-de-domingo",
@@ -79,7 +81,8 @@
         "format": "Nacional",
         "price": 32
       }
-    ]
+    ],
+    "poster": "/posters/receita-de-domingo.jpg"
   },
   {
     "id": "ruido-no-porao",
@@ -87,7 +90,7 @@
     "genre": "Suspense",
     "durationMin": 112,
     "rating": "16",
-    "synopsis": "Uma radialista passa a receber ligações que parecem vir de dentro do próprio prédio.",
+    "synopsis": "Um radialista passa a receber ligações que parecem vir de dentro do próprio prédio.",
     "colors": ["#14213D", "#4B4B7A"],
     "sessions": [
       {
@@ -104,6 +107,7 @@
         "format": "Dublado",
         "price": 30
       }
-    ]
+    ],
+    "poster": "/posters/ruido-no-porao.jpg"
   }
 ]
