@@ -1,0 +1,21 @@
+# Dependências e build
+node_modules/
+dist/
+coverage/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs e arquivos locais
+*.log
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Configuração local de ferramentas
+.claude/

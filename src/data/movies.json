@@ -1,0 +1,109 @@
+[
+  {
+    "id": "a-ultima-orbita",
+    "title": "A Última Órbita",
+    "genre": "Ficção científica",
+    "durationMin": 128,
+    "rating": "12",
+    "synopsis": "Uma engenheira isolada em uma estação precisa escolher entre voltar para casa e salvar a missão.",
+    "colors": ["#0A3A8C", "#5B5BEB"],
+    "sessions": [
+      {
+        "id": "orbita-1400",
+        "time": "14:00",
+        "roomId": "sala-1",
+        "format": "Dublado",
+        "price": 28
+      },
+      {
+        "id": "orbita-1830",
+        "time": "18:30",
+        "roomId": "sala-1",
+        "format": "Legendado",
+        "price": 34
+      },
+      {
+        "id": "orbita-2145",
+        "time": "21:45",
+        "roomId": "sala-2",
+        "format": "Legendado",
+        "price": 34
+      }
+    ]
+  },
+  {
+    "id": "o-farol-de-papel",
+    "title": "O Farol de Papel",
+    "genre": "Animação",
+    "durationMin": 94,
+    "rating": "L",
+    "synopsis": "Um menino e uma gaivota de dobradura atravessam a baía para acender um farol esquecido.",
+    "colors": ["#14213D", "#3F7FBF"],
+    "sessions": [
+      {
+        "id": "farol-1320",
+        "time": "13:20",
+        "roomId": "sala-2",
+        "format": "Dublado",
+        "price": 24
+      },
+      {
+        "id": "farol-1550",
+        "time": "15:50",
+        "roomId": "sala-2",
+        "format": "Dublado",
+        "price": 24
+      }
+    ]
+  },
+  {
+    "id": "receita-de-domingo",
+    "title": "Receita de Domingo",
+    "genre": "Comédia",
+    "durationMin": 106,
+    "rating": "10",
+    "synopsis": "Três irmãos tentam recriar o almoço da avó sem a receita e sem brigar.",
+    "colors": ["#7A3E9D", "#5B5BEB"],
+    "sessions": [
+      {
+        "id": "receita-1610",
+        "time": "16:10",
+        "roomId": "sala-1",
+        "format": "Nacional",
+        "price": 28
+      },
+      {
+        "id": "receita-2000",
+        "time": "20:00",
+        "roomId": "sala-2",
+        "format": "Nacional",
+        "price": 32
+      }
+    ]
+  },
+  {
+    "id": "ruido-no-porao",
+    "title": "Ruído no Porão",
+    "genre": "Suspense",
+    "durationMin": 112,
+    "rating": "16",
+    "synopsis": "Uma radialista passa a receber ligações que parecem vir de dentro do próprio prédio.",
+    "colors": ["#14213D", "#4B4B7A"],
+    "sessions": [
+      {
+        "id": "ruido-1915",
+        "time": "19:15",
+        "roomId": "sala-2",
+        "format": "Legendado",
+        "price": 32
+      },
+      {
+        "id": "ruido-2230",
+        "time": "22:30",
+        "roomId": "sala-1",
+        "format": "Dublado",
+        "price": 30
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "sala-1",
+    "name": "Sala 1",
+    "rows": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+    "seatsPerRow": 18,
+    "geometry": {
+      "seatSpacing": 0.6,
+      "rowSpacing": 1.05,
+      "firstRowDistance": 5,
+      "rowRise": 0.3,
+      "eyeHeight": 1.15,
+      "screenWidth": 11,
+      "screenHeight": 4.6,
+      "screenBottom": 1.5
+    }
+  },
+  {
+    "id": "sala-2",
+    "name": "Sala 2",
+    "rows": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+    "seatsPerRow": 18,
+    "geometry": {
+      "seatSpacing": 0.6,
+      "rowSpacing": 1.05,
+      "firstRowDistance": 5,
+      "rowRise": 0.3,
+      "eyeHeight": 1.15,
+      "screenWidth": 11,
+      "screenHeight": 4.6,
+      "screenBottom": 1.5
+    }
+  }
+]
