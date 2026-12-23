@@ -19,3 +19,6 @@ Thumbs.db
 
 # Configuração local de ferramentas
 .claude/
+
+# Ligação local com a Vercel
+.vercel/

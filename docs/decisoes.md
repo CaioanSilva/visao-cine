@@ -43,6 +43,14 @@ opção mais simples.
   colunas no catálogo) e computador a partir de 1000 px (quatro colunas no catálogo,
   mapa e carrinho com painel lateral).
 
+## Publicação e segurança
+
+- O site é publicado na Vercel a partir do branch `main`. O `vercel.json` faz os
+  endereços internos do app abrirem o `index.html`, para links diretos funcionarem.
+- O mesmo arquivo envia cabeçalhos de segurança: a política de conteúdo (CSP) só aceita
+  arquivos do próprio site, e a página não pode ser exibida dentro de outra.
+- Não há variáveis de ambiente, chaves, cookies nem coleta de dados.
+
 ## Ferramentas e licença
 
 - O modelo atual do Vite vem com Oxlint; foi trocado por ESLint, como pede o projeto.
